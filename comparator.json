@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ErdosStrausEquivalence.prime_rep_iff_bloom_elsholtz",
+    "ErdosStrausEquivalence.erdos_straus_iff_bloom_elsholtz",
+    "ErdosStrausEquivalence.erdos_242_variants_bloom_elsholtz"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Bloom–Elsholtz congruence criterion for the Erdős–Straus conjecture"
+  description: >-
+    A complete Lean 4 proof of Theorem 1 of Bloom and Elsholtz (Nieuw Archief voor Wiskunde,
+    2022): the Erdős–Straus conjecture, that 4/n = 1/x + 1/y + 1/z has a solution in positive
+    integers for every n ≥ 2, holds if and only if every prime p lies in one of two families of
+    congruence classes, p ≡ −a/c (mod 4acd − 1) or p ≡ −(4c²d + 1)/k (mod 4cd) with
+    k ∣ 4c²d + 1. The criterion is proved for each prime separately, for the conjecture with
+    positive denominators, and for the Formal Conjectures statement of Erdős Problem 242 with
+    distinct denominators 1 ≤ x < y < z.
+  authors:
+    - "Leon DeNardo"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Leon DeNardo"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D68"]
+
+sources:
+  - title: "Egyptian fractions"
+    authors:
+      - "Thomas F. Bloom"
+      - "Christian Elsholtz"
+    id: "arXiv:2210.04496"
+    type: "article"
+    location: "Nieuw Archief voor Wiskunde (5) 23 (2022), no. 4, 237–245; https://arxiv.org/abs/2210.04496"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1 and its proof. Thomas Bloom was told of this formalization by email on
+      22 December 2026; no reply yet.
+    author_endorsement: "other"
+  - title: "Erdős Problem #242"
+    type: "web post"
+    location: "https://www.erdosproblems.com/242"
+    relationship: "background"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean"
+    relationship: "other"
+    note: >-
+      The Formal Conjectures statement of Erdős Problem 242. The third advertised theorem here
+      is exactly the variant proposed for that file in
+      https://github.com/google-deepmind/formal-conjectures/pull/11430.
+  - id: "https://github.com/ProjectThreefold/ErdosStrausMordell"
+    relationship: "other"
+    note: >-
+      A companion formalization, by the same author, of Mordell's congruence result for the
+      same problem.
+
+status:
+  scope: >-
+    Fully formalizes Theorem 1 of Bloom and Elsholtz in three forms: for each prime p
+    separately, for the conjecture with positive denominators over all n ≥ 2, and for the
+    distinct-denominator statement over all n > 2. The Erdős–Straus conjecture itself is not
+    addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude app (Anthropic), agentic mode"
+      tool_setup: >-
+        The AI agent wrote the Lean code and the statements and built them on GitHub Actions;
+        the human directed the work and approved the statements and their publication.
+      cost:
+        wall_time: "about one day of interactive sessions"
+        spend_usd: "subscription-based"
+        hardware: "the agent's cloud workspace plus GitHub-hosted runners"
+      prompting_notes: >-
+        Asked what would be most useful for the Erdős–Straus conjecture; the agent proposed
+        formalizing the Bloom–Elsholtz equivalence, which Thomas Bloom had asked for on the
+        Erdős Problems site.
+  spend_usd: "subscription-based"
+  notes: >-
+    The agent drafted all Lean code, checked every lemma name against the Lean and Mathlib
+    sources of the pinned versions, and fixed errors from GitHub Actions build logs. Statement
+    fidelity was checked against the paper and the Formal Conjectures file; axioms were checked
+    with #print axioms and by Comparator.
+
+fidelity:
+  divergences: >-
+    None known. The congruence p ≡ −a/c (mod 4acd − 1) is stated as 4acd − 1 ∣ cp + a, which is
+    equivalent because c is invertible modulo 4acd − 1; the second family is stated as
+    k ∣ 4c²d + 1 and 4cd ∣ p + (4c²d + 1)/k.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The two families and the identities for 4/p were compared with Theorem 1 of the paper and
+    its proof; the distinct-denominator statement was compared character for character with the
+    Formal Conjectures statement of erdos_242. Only propext, Classical.choice and Quot.sound are
+    used. No external human review yet.
+
+alignment:
+  namespace: "ErdosStrausEquivalence"
+  statements:
+    - source: "Bloom–Elsholtz (2022), proof of Theorem 1: the criterion at a single prime"
+      lean: "ErdosStrausEquivalence.prime_rep_iff_bloom_elsholtz"
+      module: "Challenge"
+      status: "proved"
+      note: "For a prime p, 4/p = 1/x + 1/y + 1/z with positive integers iff p lies in one of the two families."
+    - source: "Bloom–Elsholtz (2022), Theorem 1"
+      lean: "ErdosStrausEquivalence.erdos_straus_iff_bloom_elsholtz"
+      module: "Challenge"
+      status: "proved"
+      note: "Positive denominators and every n ≥ 2; division in ℚ."
+    - source: "Bloom–Elsholtz (2022), Theorem 1, for the Formal Conjectures statement of Erdős Problem 242"
+      lean: "ErdosStrausEquivalence.erdos_242_variants_bloom_elsholtz"
+      module: "Challenge"
+      status: "proved"
+      note: "Distinct denominators 1 ≤ x < y < z and every n > 2, as in Erdos242.erdos_242."
+
+acknowledgements: >-
+  Mathlib; the Formal Conjectures project for the statement of Erdős Problem 242; the Palomar
+  template.
