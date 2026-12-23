@@ -600,8 +600,20 @@ theorem erdos_242_iff_families :
       exact inFamilies_of_hasRep hp ⟨x, y, z, by omega, by omega, by omega, hxyz⟩
   · exact hasRepD_of_families
 
+/-- The statement proposed for Formal Conjectures as `erdos_242.variants.bloom_elsholtz`, with
+the two families written out. -/
+theorem erdos_242_variants_bloom_elsholtz :
+    (∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z) ↔
+      ∀ p : ℕ, p.Prime →
+        (∃ a c d : ℕ, 0 < a ∧ 0 < c ∧ 0 < d ∧ 4 * a * c * d - 1 ∣ c * p + a) ∨
+        (∃ c d k : ℕ, 0 < c ∧ 0 < d ∧ 0 < k ∧ k ∣ 4 * c ^ 2 * d + 1 ∧
+          4 * c * d ∣ p + (4 * c ^ 2 * d + 1) / k) :=
+  erdos_242_iff_families
+
 end ErdosStrausEquivalence
 
 #print axioms ErdosStrausEquivalence.hasRep_iff_inFamilies
 #print axioms ErdosStrausEquivalence.erdos_straus_iff_families
 #print axioms ErdosStrausEquivalence.erdos_242_iff_families
+#print axioms ErdosStrausEquivalence.erdos_242_variants_bloom_elsholtz
