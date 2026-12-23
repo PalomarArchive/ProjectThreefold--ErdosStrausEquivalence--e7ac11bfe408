@@ -1,0 +1,39 @@
+name: dev-build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        continue-on-error: true
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get Mathlib cache
+        continue-on-error: true
+        run: timeout 25m lake exe cache get
+      - name: Build
+        continue-on-error: true
+        run: |
+          set +e
+          timeout 50m lake build 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          {
+            if [ "$status" -eq 0 ]; then echo "## BUILD OK"; else echo "## BUILD FAILED (exit $status)"; fi
+            echo '```'
+            grep -n -A 40 -E "error:|depends on axioms|declaration uses 'sorry'" build.log | head -c 60000
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+      - name: Upload log
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
